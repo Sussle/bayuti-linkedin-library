@@ -1,0 +1,40 @@
+[
+ {
+  "s": "\"What returns do you pay?\" in a public comment",
+  "t": "Great question. Returns depend on the plan and they're targets, not guarantees. I'll DM you so I can explain it properly, including the risks."
+ },
+ {
+  "s": "\"Is this actually halal?\"",
+  "t": "Our products are certified by an independent Shariah adviser, Islamic Finance Advisory. Happy to send you the certificate, I'll drop you a message."
+ },
+ {
+  "s": "\"Are you regulated?\"",
+  "t": "Bayuti is a trading name of Elite Capital and Management Services Limited, which is regulated by the FCA (FRN 822039). You can check it on the FCA register."
+ },
+ {
+  "s": "\"Can I afford to buy?\"",
+  "t": "Honestly, the quickest way to find out is your Bayuti Score. It takes minutes and it isn't a credit check. I'll send you the link."
+ },
+ {
+  "s": "\"Sounds too good to be true\"",
+  "t": "Fair challenge. It isn't risk free and it isn't right for everyone. Let's have a call and I'll walk you through how it works, risks included."
+ },
+ {
+  "s": "Partnership or business inquiry",
+  "t": "Thanks for reaching out. Could you share a bit about your organisation and what you have in mind? Here's my calendar to book 15 minutes: [booking link]"
+ },
+ {
+  "s": "Connection request follow up",
+  "t": "Thanks for connecting, [name]. I work with people who want to own a home or invest in property without interest. If that's ever useful to you or someone you know, I'm happy to help."
+ },
+ {
+  "s": "Negative or hostile comment",
+  "t": "Thanks for sharing that. I'd like to understand more, I'll send you a message.",
+  "n": "Then flag it to Fofee before replying further."
+ },
+ {
+  "s": "Anything you're unsure about",
+  "t": "Great question, let me check with the team and come back to you.",
+  "n": "Then ask Fofee or SJ."
+ }
+]

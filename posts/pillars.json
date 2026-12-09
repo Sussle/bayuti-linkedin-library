@@ -1,0 +1,34 @@
+{
+ "cats": [
+  {
+   "id": "industry-insights",
+   "name": "Industry Insights",
+   "blurb": "UK property trends, market news and what they mean for buyers. Always use a named, dated source for every number."
+  },
+  {
+   "id": "home-financing",
+   "name": "Home Financing",
+   "blurb": "Educational posts on Shariah compliant home ownership: Bayuti Score, CrowdtoLive® and Amana."
+  },
+  {
+   "id": "investor-engagement",
+   "name": "Investor Engagement",
+   "blurb": "Property investment, wealth building and financial education. Every post here carries the full risk warning."
+  },
+  {
+   "id": "partnership-development",
+   "name": "Partnership Development",
+   "blurb": "Posts that attract brokers, estate agents, introducers, employers and strategic partners."
+  },
+  {
+   "id": "personal-branding",
+   "name": "Personal Branding",
+   "blurb": "Thought leadership, professional updates, networking and company news in your own voice."
+  },
+  {
+   "id": "trust-compliance",
+   "name": "Trust and Compliance",
+   "blurb": "Regulation, Shariah oversight and risk explained plainly. These answer the doubts that stop conversations."
+  }
+ ]
+}

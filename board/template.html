@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales LinkedIn Library</title>
+<meta name="claude:search" content="A board of ready to post LinkedIn content for a property fintech sales team, built from a GitHub repository. A Today tab shows a daily news briefing with suggested posts; a Posts tab holds folders of posts by content pillar with copy buttons, approval badges and a personal mark as posted. It also holds the posting schedule, a reply bank, a personal LinkedIn plan for the compliance lead and the compliance rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, confident, start up fintech tool for busy sales people
+   IDEA: a code repository and a morning paper: folders of posts, plus today's briefing
+   PICTURE: the board itself, today's news cards and post files with a big Copy button
+   COLOUR and TYPE: Bayuti navy #000F96, green #00A569, light #F0F1FA, ink #1A1A2E; Plus Jakarta Sans
+   LAYOUT: navy header band with tabs, sidebar tree, cards; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F0F1FA,#0b0d24);--card:light-dark(#ffffff,#14173a);--ink:light-dark(#1A1A2E,#f2f3fb);--soft:light-dark(#33364f,#d3d6ee);--line:light-dark(#d5d8ec,#2b2f63);--navy:#000F96;--green:#00A569;--gtxt:light-dark(#006b44,#4fe0a6);--mark:light-dark(#fff1a8,#5a4b00);--warn:light-dark(#fff4e5,#3a2600);--warnink:light-dark(#6b3d00,#ffd08a);--red:light-dark(#9b1c1c,#ffb4b4);--redbg:light-dark(#fde8e8,#3a1010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;padding:22px max(4vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+.path{font-size:15px;color:#cfd4ff}.path b{color:#fff}
+header h1{font-size:clamp(28px,4vw,42px);font-weight:800;margin-top:6px}
+header p{margin:8px 0 0;color:#e3e6ff;max-width:640px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px;font-size:14px;color:#fff}.stat b{font-size:20px;display:block;line-height:1.1}
+nav.tabs{display:flex;gap:4px;max-width:1240px;margin:20px auto 0;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;color:#e3e6ff;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav.tabs .dot{display:inline-block;margin-left:6px;background:var(--green);color:#fff;border-radius:20px;padding:0 7px;font-size:12px}
+</style>
+<header>
+ <div class="top">
+  <div>
+   <div class="path">bayuti / <b>linkedin-library</b></div>
+   <h1>Sales LinkedIn Library</h1>
+   <p>Pick an approved post, fill the highlighted fields, copy, paste into LinkedIn. Compliance lines stay word for word.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+ </div>
+ <nav class="tabs" id="tabs">
+  <a href="#today">Today<span class="dot" id="todaydot" hidden></span></a><a href="#library">Posts</a><a href="#schedule">Schedule and process</a><a href="#replies">Reply bank</a><a href="#sj-plan">SJ's LinkedIn plan</a><a href="#rules">Compliance rules</a>
+ </nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.view{display:none}.view.on{display:block}
+.lib{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.tree button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:10px;border-radius:8px;cursor:pointer;min-height:44px;align-items:center;gap:8px;font-weight:500}
+.tree button:hover{background:var(--bg)}
+.tree button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.tree .ct{font-size:13px;font-weight:700;border-radius:20px;padding:1px 8px;background:var(--bg);color:var(--ink)}
+.tree button[aria-pressed=true] .ct{background:var(--green);color:#fff}
+.fold{display:flex;gap:8px;align-items:center}.fold svg{flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input,.tools select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 240px}
+.catinfo{margin:0 0 16px;color:var(--soft)}
+.catinfo h2{font-size:26px;color:var(--ink);margin-bottom:4px}
+@media(max-width:860px){.lib{grid-template-columns:minmax(0,1fr)}aside{position:static}.tree{display:flex;overflow-x:auto;gap:4px}.tree button{flex:none;width:auto}}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.post.pend{border-style:dashed}
+.ph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.fname{font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center}
+.fname code{font:700 13px/1 "Plus Jakarta Sans";background:var(--navy);color:#fff;border-radius:6px;padding:5px 7px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;border-radius:20px;padding:3px 10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.tag.ok{background:var(--green);border-color:var(--green);color:#fff}
+.tag.wait{background:var(--warn);border-color:transparent;color:var(--warnink)}
+.tag.chg{background:var(--redbg);border-color:transparent;color:var(--red)}
+.tag.risk{background:var(--navy);border-color:var(--navy);color:#fff}
+.tag.me{background:var(--bg);border-color:var(--green);color:var(--gtxt)}
+.use{padding:10px 16px 0;font-size:15px;color:var(--soft)}.use b{color:var(--ink)}
+.body{margin:12px 16px;padding:14px 16px;background:var(--bg);border-radius:10px;white-space:pre-wrap;font-size:16px;line-height:1.6}
+.body mark{background:var(--mark);color:var(--ink);border-radius:4px;padding:0 3px;font-weight:600}
+.pf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 16px 16px}
+.btn{min-height:44px;border-radius:10px;border:0;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.copy{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.done{background:var(--navy);color:#fff}
+.chars{font-size:14px;color:var(--soft);margin-left:auto}
+.empty{padding:32px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+.wrap{max-width:900px}
+.view h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.view h3{font-size:20px;margin:28px 0 10px}
+.lead{font-size:17px;color:var(--soft);margin:0 0 18px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 62px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.day .d{font-weight:800;font-size:20px}.day .o{font-size:13px;font-weight:700;color:var(--gtxt)}
+.pill{display:inline-block;margin-top:8px;background:var(--navy);color:#fff;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
+.reply{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.reply .s{font-weight:700}.reply .t,.reply .n{grid-column:1}.reply .n{font-size:14px;color:var(--soft)}
+.reply .btn{grid-column:2;grid-row:1/span 3}
+.dates{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px}
+.dates button{flex:none;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
+.dates button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.ni{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ni h4{margin:0;font-size:18px;line-height:1.25}
+.ni .meta{font-size:14px;color:var(--soft)}
+.ni .angle{background:var(--bg);border-left:4px solid var(--green);border-radius:6px;padding:8px 10px;font-size:15px}
+.ni a.src{margin-top:auto;font-weight:700;color:var(--gtxt);text-decoration:none}
+@media(max-width:700px){.week,.grid2,.news{grid-template-columns:minmax(0,1fr)}.reply{grid-template-columns:minmax(0,1fr)}.reply .btn{grid-column:1;grid-row:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;transition:transform .25s;z-index:9;max-width:calc(100vw - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.foot{margin-top:32px;font-size:14px;color:var(--soft)}
+</style>
+<main>
+<section class="view" id="v-today">
+ <h2 id="todayh">Today's briefing</h2>
+ <p class="lead">Every weekday morning: the news that matters for buyers, investors and partners, with suggested posts. New posts go to Anouar, then SJ, and can be copied once approved.</p>
+ <div class="dates" id="dates" role="group" aria-label="Briefing date"></div>
+ <div class="news" id="newslist"></div>
+ <h3>Suggested posts from this briefing</h3>
+ <div id="newsposts"></div>
+</section>
+
+<section class="view" id="v-library">
+ <div class="lib">
+  <aside><div class="tree" id="tree" role="group" aria-label="Folders"></div></aside>
+  <div>
+   <div class="tools">
+    <input id="q" type="search" placeholder="Search posts, e.g. Amana, estate agents, city" aria-label="Search posts">
+    <select id="owner" aria-label="Posted by"><option value="">Everyone's posts</option><option>Alex</option><option>Investor team</option><option>Anyone</option></select>
+    <select id="stat" aria-label="Status"><option value="">Approved and pending</option><option value="approved">Approved only</option><option value="pending">Awaiting approval</option><option value="unposted">Not posted by me yet</option></select>
+   </div>
+   <div class="catinfo" id="catinfo"></div>
+   <div id="list"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-schedule"><div class="wrap">
+ <h2>Post 2 to 3 times a week, same days every week</h2>
+ <p class="lead">Tuesday and Thursday are the minimum. Wednesday is the third post when you have time. Post between 8 and 9am or 12 and 1pm. A fresh post from Today can replace any slot.</p>
+ <div class="week" id="week"></div>
+ <h3>Four week rotation</h3>
+ <table class="stack" id="rot"></table>
+ <h3>How it works, step by step</h3>
+ <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="view" id="v-replies"><div class="wrap">
+ <h2>Reply bank for comments and DMs</h2>
+ <p class="lead">Keep public replies general. Anything about someone's own money moves to a DM or a call. Reply to every comment within 24 hours.</p>
+ <div id="replylist"></div>
+</div></section>
+
+<section class="view" id="v-sj-plan"><div class="wrap" id="sjwrap"></div></section>
+
+<section class="view" id="v-rules"><div class="wrap">
+ <h2>Compliance rules for every sales post</h2>
+ <p class="lead">A LinkedIn post from a Bayuti employee that mentions a Bayuti product is a financial promotion. These rules apply to posts, comments and DMs.</p>
+ <div class="card"><ul class="clean" id="rulelist"></ul></div>
+ <h3>Approval order</h3>
+ <ol class="steps"><li>New posts arrive as a GitHub pull request each morning, or from Fofee.</li><li>Anouar approves.</li><li>SJ approves.</li><li>The pull request is merged, the approval dates are recorded, and the post shows as Approved here.</li></ol>
+</div></section>
+<p class="foot" id="built"></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const S=D.sj;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=t=>esc(t).replace(/\[[^\]]+\]/g,m=>'<mark>'+m+'</mark>');
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const fmt=d=>{if(!d)return'';const x=new Date(/^\d{4}-\d{2}-\d{2}$/.test(d)?d+'T12:00:00':d);return isNaN(x)?d:x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const ICON='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" opacity=".85"/></svg>';
+const LI='https://www.linkedin.com/feed/?shareActive=true';
+const all=D.posts;
+const catName=id=>(D.cats.find(c=>c.id===id)||{name:id}).name;
+let cat='all',q='',owner='',stat='',newsDate=(D.news[0]||{}).date;
+let posted={};
+try{owner=localStorage.getItem('bsl-owner')||'';posted=JSON.parse(localStorage.getItem('bsl-posted')||'{}')||{}}catch(e){}
+$('owner').value=owner;
+const savePosted=()=>{try{localStorage.setItem('bsl-posted',JSON.stringify(posted))}catch(e){}};
+
+const nApp=all.filter(p=>p.status==='approved').length,nPend=all.length-nApp;
+$('stats').innerHTML=`<div class="stat"><b>${nApp}</b>approved</div><div class="stat"><b>${nPend}</b>awaiting approval</div><div class="stat"><b>${D.news.length}</b>briefings</div>`;
+$('built').textContent='Board updated '+new Date(D.built).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'. Approved posts come from the main branch of the GitHub repo.';
+
+function statusTag(p){
+ if(p.status==='approved'){const a=p.approval||{};return `<span class="tag ok">Approved${a.sj?' '+esc(fmt(a.sj)):''}</span>`}
+ const link=safe(p.pr);const lab=p.stage==='changes'?'Changes requested':p.stage==='sj'?'Waiting for SJ':'Waiting for Anouar';
+ const cls=p.stage==='changes'?'chg':'wait';
+ return link?`<a class="tag ${cls}" href="${esc(link)}" target="_blank" rel="noopener">${lab}</a>`:`<span class="tag ${cls}">${lab}</span>`;
+}
+function card(p){
+ const ok=p.status==='approved';const me=posted[p.id];
+ const src=safe(p.news_url);
+ return `<article class="post${ok?'':' pend'}"><div class="ph"><div class="fname"><code>${esc(p.id)}</code>${esc(p.title)}</div><div class="tags">${statusTag(p)}${p.warn?'<span class="tag risk">Risk warning included</span>':''}${me?`<span class="tag me">You posted ${esc(fmt(me))}</span>`:''}<span class="tag">${esc(p.owner==='Anyone'?'Anyone on the team':p.owner)}</span><span class="tag">${esc(catName(p.cat))}</span></div></div><div class="use"><b>When to use:</b> ${esc(p.use)}${src?` <b>Source:</b> <a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.news_outlet||'news story')}</a>`:''}</div><div class="body">${hl(p.text)}</div><div class="pf">${ok?`<button class="btn copy" data-copy="${esc(p.id)}">Copy post</button>`:`<button class="btn ghost" data-copy="${esc(p.id)}">Copy draft</button>`}<a class="btn ghost" href="${LI}" target="_blank" rel="noopener">Open LinkedIn</a>${ok?`<button class="btn ghost" data-posted="${esc(p.id)}">${me?'Undo posted':'Mark as posted'}</button>`:''}<span class="chars">${p.text.length.toLocaleString()} of 3,000 characters</span></div></article>`;
+}
+const match=p=>(!owner||p.owner===owner||p.owner==='Anyone')&&(!stat||(stat==='unposted'?p.status==='approved'&&!posted[p.id]:p.status===stat));
+function tree(){
+ const n=c=>all.filter(p=>(c==='all'||p.cat===c)&&match(p)).length;
+ $('tree').innerHTML=[{id:'all',name:'All posts'},...D.cats].map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"><span class="fold">${ICON}${esc(c.name)}</span><span class="ct">${n(c.id)}</span></button>`).join('');
+}
+function list(){
+ const c=D.cats.find(x=>x.id===cat);
+ $('catinfo').innerHTML=c?`<h2>${esc(c.name)}</h2>${esc(c.blurb)}`:`<h2>All posts</h2>Approved posts first. Use the folders to narrow down, or search.`;
+ const ql=q.toLowerCase();
+ const rows=all.filter(p=>(cat==='all'||p.cat===cat)&&match(p)&&(!ql||(p.title+' '+p.text+' '+p.id).toLowerCase().includes(ql))).sort((a,b)=>(a.status==='approved'?0:1)-(b.status==='approved'?0:1));
+ $('list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">No posts match. Clear the search, change the filters or pick another folder.</div>';
+}
+function today(){
+ const b=D.news.find(n=>n.date===newsDate);
+ $('dates').innerHTML=D.news.map(n=>`<button data-d="${esc(n.date)}" aria-pressed="${n.date===newsDate}">${esc(new Date(n.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('');
+ if(!b){$('todayh').textContent="Today's briefing";$('newslist').innerHTML='<div class="empty" style="grid-column:1/-1">The first briefing arrives on the next weekday morning. Approved posts are already in the Posts tab.</div>';$('newsposts').innerHTML='';return}
+ $('todayh').textContent='Briefing for '+new Date(b.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ $('newslist').innerHTML=b.items.map(i=>{const u=safe(i.url);return `<article class="ni"><div class="tags">${i.for?`<span class="tag">For ${esc(i.for)}</span>`:''}</div><h4>${esc(i.headline)}</h4><div class="meta">${esc(i.outlet||'')}${i.published?' · '+esc(i.published):''}</div><div>${esc(i.summary||'')}</div>${i.angle?`<div class="angle"><b>Angle:</b> ${esc(i.angle)}</div>`:''}${u?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">Read the source</a>`:''}</article>`}).join('');
+ const np=all.filter(p=>p.source==='news'&&p.added===b.date);
+ $('newsposts').innerHTML=np.length?np.map(card).join(''):'<div class="empty">No suggested posts for this day.</div>';
+}
+function copy(text,btn,label,draft){
+ const done=()=>{toast(draft?'Draft copied. Do not post until it is approved.':/\[/.test(text)?'Copied. Fill the highlighted fields before you post.':'Copied. Paste it into LinkedIn.');if(btn){btn.textContent='Copied';btn.classList.add('done');setTimeout(()=>{btn.textContent=label;btn.classList.remove('done')},1800)}};
+ try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}
+}
+function fallback(text,done){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('Copy blocked. Select the text and copy it manually.')}t.remove()}
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function onPostClick(e){
+ const c=e.target.closest('[data-copy]');
+ if(c){const p=all.find(x=>x.id===c.dataset.copy);copy(p.text,c,c.textContent,p.status!=='approved');return}
+ const m=e.target.closest('[data-posted]');
+ if(m){const id=m.dataset.posted;if(posted[id])delete posted[id];else{const d=new Date();posted[id]=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}savePosted();tree();list();today();toast(posted[id]?'Marked as posted. Nice work.':'Unmarked.')}
+}
+$('list').addEventListener('click',onPostClick);$('newsposts').addEventListener('click',onPostClick);
+$('tree').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=b.dataset.c==='all'?'library':b.dataset.c});
+$('dates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;newsDate=b.dataset.d;today()});
+$('q').addEventListener('input',e=>{q=e.target.value;list()});
+$('owner').addEventListener('change',e=>{owner=e.target.value;try{localStorage.setItem('bsl-owner',owner)}catch(x){}tree();list()});
+$('stat').addEventListener('change',e=>{stat=e.target.value;tree();list()});
+const latest=D.news[0];
+if(latest){const n=all.filter(p=>p.source==='news'&&p.added===latest.date).length;if(n){$('todaydot').hidden=false;$('todaydot').textContent=n}}
+
+const W=[{d:'Tuesday',o:'Must post',p:'Home Financing, or Investor Engagement for the investor team'},{d:'Wednesday',o:'Optional third post',p:'Industry Insights or Trust and Compliance'},{d:'Thursday',o:'Must post',p:'Partnership Development or Personal Branding'}];
+$('week').innerHTML=W.map(w=>`<div class="day"><div class="o">${w.o}</div><div class="d">${w.d}</div><span class="pill">${esc(w.p)}</span></div>`).join('');
+const R=[['Week 1','Home Financing','Industry Insights','Personal Branding'],['Week 2','Investor Engagement or Home Financing','Trust and Compliance','Partnership Development'],['Week 3','Home Financing','Industry Insights','Personal Branding'],['Week 4','Investor Engagement or Home Financing','Trust and Compliance','Partnership Development']];
+$('rot').innerHTML='<thead><tr><th>Week</th><th>Tuesday</th><th>Wednesday (optional)</th><th>Thursday</th></tr></thead><tbody>'+R.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+const ST=['Every weekday morning, a news scan writes the briefing in the Today tab and drafts up to three posts.','The drafts go to Anouar, then SJ, as a GitHub pull request. They show here as Awaiting approval until both have signed off.','Every Monday, pick your posts for the week from the rotation above, or use a fresh one from Today.','Click Copy post, paste into LinkedIn and fill the highlighted fields. Change nothing else: the risk warning and the entity line stay word for word.','Click Mark as posted so you can see what you have already used. Filter by Not posted by me yet.','Want to change more than the highlighted fields, or have an idea for a post? Send it to Fofee by Wednesday for the following week.','Reply to every comment within 24 hours using the reply bank. Move anything about someone\'s own money to a DM or a call.','Log every lead from LinkedIn in HubSpot with LinkedIn as the source. Last Friday of the month: a 30 minute review with Fofee.'];
+$('steps').innerHTML=ST.map(s=>`<li>${esc(s)}</li>`).join('');
+
+$('replylist').innerHTML=D.replies.map((r,i)=>`<div class="reply"><div class="s">${esc(r.s)}</div><div class="t">${hl(r.t)}</div>${r.n?`<div class="n">${esc(r.n)}</div>`:''}<button class="btn copy" data-r="${i}">Copy reply</button></div>`).join('');
+$('replylist').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;copy(D.replies[+b.dataset.r].t,b,'Copy reply')});
+
+const RL=['Any post that mentions an investment product (Amana, Wakala, Namyia, Taddart, Bayuti Invest) or returns starts with the full prescribed risk warning, before the hook.','Every product post ends with: Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).','Elite Capital and Management Services Limited is the regulated firm. Never say Amana or any product is itself FCA regulated.','Returns are targets, never fixed or guaranteed. Pair any target with: Targets, not guarantees. Capital at risk.','Amana: say home deposit and growing a home deposit. Never saving, savings, saved, pooled, pooling or fund. Withdrawals are recommended notice, never a guaranteed timescale.','Bayuti Score is a readiness score, not a credit decision. Never imply approval or a guaranteed purchase.','No claims that Bayuti is cheaper, better or safer than a mortgage or an ISA. The Lifetime ISA comparison is banned.','News and market posts name a dated source next to every number, and never predict prices, rents, rates or returns.','No advice: explain how things work, never tell someone what they personally should do with their money.','Write CrowdtoLive® with the ®. No dashes in copy except high-risk inside the risk warning. No alcohol imagery or phrases such as raise a glass.','Client stories need the client\'s written consent and their own approval round.'];
+$('rulelist').innerHTML=RL.map(r=>`<li>${esc(r)}</li>`).join('');
+
+const sjCard=(p,i)=>`<article class="post"><div class="ph"><div class="fname"><code>${esc(p.id)}</code>${esc(p.title)}</div><div class="tags"><span class="tag">${esc(p.pillar)}</span></div></div><div class="use"><b>When to use:</b> ${esc(p.use)}</div><div class="body">${hl(p.text)}</div><div class="pf"><button class="btn copy" data-s="${i}">Copy post</button><a class="btn ghost" href="${LI}" target="_blank" rel="noopener">Open LinkedIn</a><span class="chars">${p.text.length.toLocaleString()} of 3,000 characters</span></div></article>`;
+const ideas=(D.sj_ideas||[]).map(x=>`<div class="card" style="margin-bottom:10px"><b>${esc(fmt(x.date))}</b><div style="white-space:pre-wrap;margin-top:6px">${hl(x.text)}</div></div>`).join('');
+$('sjwrap').innerHTML=`<h2>SJ's LinkedIn plan: a voice in UK compliance</h2><p class="lead">${esc(S.positioning)}</p>
+<div class="card"><b>Suggested headline:</b> ${hl(S.headline)}</div>
+<h3>Content pillars</h3><div class="grid2">${S.pillars.map(p=>`<div class="card"><b>${esc(p.n)}</b> <span class="tag">${esc(p.p)} of posts</span><div class="bar"><i style="width:${parseInt(p.p)*2.5}%"></i></div><p style="margin:10px 0 0">${esc(p.d)}</p></div>`).join('')}</div>
+<h3>Cadence</h3><table class="stack"><thead><tr><th>When</th><th>What</th></tr></thead><tbody>${S.cadence.map(c=>`<tr><td><b>${esc(c.k)}</b></td><td>${esc(c.v)}</td></tr>`).join('')}</tbody></table>
+<h3>First 90 days</h3><ol class="steps">${S.plan90.map(c=>`<li><b>${esc(c.k)}.</b> ${esc(c.v)}</li>`).join('')}</ol>
+<h3>Profile setup</h3><div class="card"><ul class="clean">${S.profile.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<h3>How we work together</h3><ol class="steps">${S.process.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<h3>What we measure</h3><table class="stack"><thead><tr><th>Measure</th><th>Target</th></tr></thead><tbody>${S.kpis.map(c=>`<tr><td><b>${esc(c.k)}</b></td><td>${hl(c.v)}</td></tr>`).join('')}</tbody></table>
+${ideas?`<h3>Fresh ideas from the morning scan</h3>${ideas}`:''}
+<h3>Ready to edit posts for SJ</h3><p class="lead">Drafts in her voice. SJ edits each one until it sounds like her.</p>${S.posts.map(sjCard).join('')}`;
+$('sjwrap').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;copy(S.posts[+b.dataset.s].text,b,'Copy post')});
+
+const VIEWS=['today','library','schedule','replies','sj-plan','rules'];
+function route(){
+ let h=location.hash.slice(1)||'today';
+ if(D.cats.some(c=>c.id===h)){cat=h;h='library'}else if(h==='library'){cat='all'}
+ if(!VIEWS.includes(h))h='today';
+ for(const v of VIEWS)$('v-'+v).classList.toggle('on',v===h);
+ for(const a of document.querySelectorAll('#tabs a')){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ tree();list();today();
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

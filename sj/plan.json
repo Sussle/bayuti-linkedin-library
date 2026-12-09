@@ -1,0 +1,166 @@
+{
+ "positioning": "The compliance lead who makes regulation human. Practical, plain English takes on FCA rules, Consumer Duty and Islamic finance, from someone who signs off real promotions at a growing fintech every week.",
+ "headline": "[Job title] at Bayuti | Making FCA rules make sense | Consumer Duty, financial promotions, Islamic finance",
+ "pillars": [
+  {
+   "n": "Regulation decoded",
+   "p": "35%",
+   "d": "FCA updates, policy statements and enforcement in plain English: what changed, who it affects, what to do."
+  },
+  {
+   "n": "Compliance as a growth partner",
+   "p": "25%",
+   "d": "How compliance and marketing work together. What she takes out of copy and why. Approvals that speed things up."
+  },
+  {
+   "n": "Islamic finance and regulation",
+   "p": "20%",
+   "d": "Where Shariah governance and FCA rules meet. Halal claims need evidence. The UK's place in Islamic finance."
+  },
+  {
+   "n": "Career and leadership",
+   "p": "15%",
+   "d": "Her path into compliance, lessons learned, advice for people starting out, mentoring."
+  },
+  {
+   "n": "Inside Bayuti",
+   "p": "5%",
+   "d": "Light touch only: milestones, team moments, events. Never product selling."
+  }
+ ],
+ "cadence": [
+  {
+   "k": "Tuesday",
+   "v": "Regulation decoded post"
+  },
+  {
+   "k": "Thursday",
+   "v": "Compliance as a growth partner, Islamic finance or career post (rotate)"
+  },
+  {
+   "k": "Daily, 15 minutes",
+   "v": "Thoughtful comments on posts by the FCA, UK Finance, trade bodies and compliance peers. Comments build reach faster than posts in month one."
+  },
+  {
+   "k": "Monthly",
+   "v": "One carousel or LinkedIn article, usually a deeper version of the month's strongest post"
+  },
+  {
+   "k": "Quarterly",
+   "v": "One external appearance: a panel, podcast, webinar guest slot or a joint post with a peer"
+  }
+ ],
+ "plan90": [
+  {
+   "k": "Days 1 to 30: foundation",
+   "v": "Update headline, About, banner and Featured section. Post the introduction (S1). Publish 8 posts. Follow 50 relevant people and organisations. Start the daily comment habit."
+  },
+  {
+   "k": "Days 31 to 60: consistency",
+   "v": "Two posts every week. First carousel (Consumer Duty in five slides). Reply to every comment within 24 hours. Review which pillar performs best."
+  },
+  {
+   "k": "Days 61 to 90: reach",
+   "v": "First collaboration: a joint post or live with a peer or industry body. Pitch one speaking slot or podcast. Write the first LinkedIn article."
+  }
+ ],
+ "process": [
+  "Once a month, Fofee runs a 20 minute conversation with SJ: what she reviewed, what she noticed, what's changing. Recorded with her permission.",
+  "Fofee drafts the month's posts from that conversation in SJ's voice, using the templates below.",
+  "SJ edits every post until it sounds like her. Her voice, her opinions, her final word.",
+  "Posts that mention Bayuti or any Bayuti product go to Anouar for approval before posting. Posts about general regulation do not need a promotion review, but never give personal advice.",
+  "SJ posts on Tuesday and Thursday mornings, between 8 and 9am.",
+  "Fofee tracks results monthly: followers, impressions, comments, profile views and inbound invitations."
+ ],
+ "profile": [
+  "Headline that says what she helps with, not only her title",
+  "Professional photo with good light and a plain background",
+  "About section in first person: who she helps, what she believes about compliance, how to reach her",
+  "Banner in Bayuti navy with one line on what she writes about",
+  "Featured: her best post, a carousel and any talk or article",
+  "Follow: the FCA, Bank of England, UK Finance, the Islamic Finance Council UK and 40 compliance and fintech peers"
+ ],
+ "kpis": [
+  {
+   "k": "Followers",
+   "v": "[baseline] to [target] in 90 days"
+  },
+  {
+   "k": "Average engagement per post",
+   "v": "[target]%"
+  },
+  {
+   "k": "Profile views",
+   "v": "Up month on month"
+  },
+  {
+   "k": "Inbound invitations",
+   "v": "At least 1 speaking, podcast or press invite by day 90"
+  }
+ ],
+ "posts": [
+  {
+   "id": "S1",
+   "pillar": "Inside Bayuti",
+   "title": "Introduction",
+   "use": "Her first post. Make the story genuinely hers.",
+   "text": "I'm the person who says \"we can't say that\" at Bayuti.\n\nI lead compliance, which means I review every financial promotion before it goes out. Ads, emails, landing pages, even LinkedIn posts.\n\nPeople expect compliance to be the department of no. I see it differently. My job is to make sure that when a customer reads something from us, they can trust it.\n\nI'm going to start sharing what I see: FCA rules in plain English, what makes copy compliant (and what doesn't), and where Islamic finance and UK regulation meet.\n\nIf that's useful to you, follow along. And if you work in compliance, I'd love to hear what you'd want me to cover."
+  },
+  {
+   "id": "S2",
+   "pillar": "Regulation decoded",
+   "title": "Consumer Duty in one sentence",
+   "use": "Any time. Strong carousel candidate.",
+   "text": "Consumer Duty, explained in one sentence:\n\nWould you be comfortable if the customer could see exactly how and why you designed this product, this price, this message and this process?\n\nThat's it. The rules run to many pages, but that's the test I come back to every day.\n\nIt covers four outcomes: products and services, price and value, consumer understanding, and consumer support.\n\nThe firms that do well with it aren't the ones with the longest policies. They're the ones that ask that question early.\n\nWhat's your one sentence version?"
+  },
+  {
+   "id": "S3",
+   "pillar": "Compliance as a growth partner",
+   "title": "The words I take out of marketing copy",
+   "use": "Any time. Usually performs well.",
+   "text": "Five words I take out of marketing copy most often, and why:\n\n\"Guaranteed\": unless it truly is, it can't be there.\n\"Safe\": almost nothing in investing is safe, so we don't say it.\n\"Savings\": if it's an investment, calling it savings misleads people.\n\"Just\" (as in \"just £50\"): it can play down risk.\n\"Best\": best for whom, compared with what, on what evidence?\n\nNone of this is about killing good copy. It's about making sure the message the customer takes away is the true one.\n\nMarketers: which word do you miss most?"
+  },
+  {
+   "id": "S4",
+   "pillar": "Regulation decoded",
+   "title": "Promotions on social media",
+   "use": "Any time. Relevant to marketers and finfluencers.",
+   "text": "A reminder that gets missed a lot: a post on social media can be a financial promotion.\n\nThat includes a LinkedIn post from an employee, a creator's video, even a reply to a comment, if it invites people to invest.\n\nThe FCA has published guidance on financial promotions on social media. The basics:\n\n• The risk warning has to be prominent, not hidden in a link or a thread\n• Character limits don't excuse missing information\n• Someone authorised needs to approve the promotion\n\nIf your company has a social team, your compliance team should know them by name.\n\n(General information, not legal advice.)"
+  },
+  {
+   "id": "S5",
+   "pillar": "Compliance as a growth partner",
+   "title": "Compliance and marketing are not enemies",
+   "use": "Tag nobody. Write about the relationship, not a person.",
+   "text": "The best working relationship I have at work is with marketing.\n\nThat surprises people. Compliance and marketing are supposed to fight.\n\nWhat changed it for us:\n1. Marketing brings me ideas early, not the night before launch.\n2. I explain the why behind every edit, not just the edit.\n3. We keep a shared list of words and claims, so the same questions don't come back.\n\nThe result: faster approvals and better copy.\n\nCompliance isn't the brake. It's the steering."
+  },
+  {
+   "id": "S6",
+   "pillar": "Islamic finance and regulation",
+   "title": "\"Halal\" is a claim. Claims need evidence.",
+   "use": "Any time. Her strongest differentiator.",
+   "text": "\"Halal\" in a financial promotion is a claim. And like any claim, it needs evidence.\n\nIn Islamic finance in the UK, two sets of rules apply at once:\n\n• Shariah governance: an independent scholar or board reviews the structure and certifies it.\n• FCA rules: the promotion must be fair, clear and not misleading, whatever its religious credentials.\n\nOne doesn't replace the other. A certificate doesn't make a misleading ad acceptable, and a compliant ad doesn't make a product halal.\n\nIf you're comparing Islamic finance providers, ask to see both."
+  },
+  {
+   "id": "S7",
+   "pillar": "Career and leadership",
+   "title": "How I got into compliance",
+   "use": "Personal. Fill in her real story.",
+   "text": "Nobody grows up wanting to work in compliance. I certainly didn't.\n\n[How she started: first role, the moment it clicked.]\n\n[One thing she wishes she'd known earlier.]\n\nIf you're thinking about a career in compliance: it's one of the few roles where you see every part of a business, and where your judgement genuinely protects people.\n\nHappy to answer questions from anyone starting out. Drop them below."
+  },
+  {
+   "id": "S8",
+   "pillar": "Regulation decoded",
+   "title": "Regulatory update template",
+   "use": "Within 48 hours of an FCA publication that matters to fintech or property.",
+   "text": "The FCA published [name of publication] on [date]. Here it is in plain English.\n\nWhat changed: [one or two lines]\n\nWho it affects: [which firms or customers]\n\nWhat I'd do this week if I were you: [one or two practical steps]\n\nLink to the original: [link]\n\n(General information, not legal advice.)"
+  },
+  {
+   "id": "S9",
+   "pillar": "Regulation decoded",
+   "title": "\"Regulated\" doesn't mean \"safe\"",
+   "use": "Any time. Good for a wider audience.",
+   "text": "\"Is it regulated?\" is the right first question. It shouldn't be the last one.\n\nWhen a firm is FCA regulated, it means the firm must follow the FCA's rules on how it behaves, what it tells you and how it treats you.\n\nIt does not mean:\n• The investment can't lose money\n• You'll always be able to get your money back quickly\n• You're automatically covered by a compensation scheme\n\nRegulation protects the process. It doesn't remove the risk.\n\nCheck the register, then read the risk warning. Both matter."
+  }
+ ]
+}
