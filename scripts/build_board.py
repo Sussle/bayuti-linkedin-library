@@ -107,6 +107,9 @@ data = {
     'sj_ideas': ideas,
     'built': datetime.now(timezone.utc).isoformat(timespec='minutes'),
 }
+if os.environ.get('BOARD_PENDING'):
+    for p in posts:
+        p.update(status='pending', stage='anouar')
 blob = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
 html = open('board/template.html').read().replace('__DATA__', blob)
 open('board/index.html', 'w').write(html)
