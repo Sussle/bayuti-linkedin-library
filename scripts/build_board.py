@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build board/index.html from the repo: approved posts on main, pending posts in open PRs, news briefings."""
-import glob, json, os, re, subprocess, sys
+import glob, hashlib, json, os, re, subprocess, sys
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,7 +42,9 @@ def to_board(meta, status, **extra):
         'owner': meta.get('owner', 'Anyone'), 'warn': bool(meta.get('risk_warning')),
         'use': meta.get('use', ''), 'text': meta['text'], 'status': status,
         'source': meta.get('source', 'library'), 'news_url': meta.get('news_url', ''),
-        'news_outlet': meta.get('news_outlet', ''), 'added': meta.get('added', ''), **extra,
+        'news_outlet': meta.get('news_outlet', ''), 'added': meta.get('added', ''),
+        # fingerprint of the exact post text: a board approval counts only for this text
+        'h': hashlib.sha256(meta['text'].encode('utf-8')).hexdigest()[:16], **extra,
     }
 
 

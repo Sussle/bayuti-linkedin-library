@@ -10,13 +10,14 @@ Only copy posts marked **Approved**. Posts marked **Awaiting approval** are ther
 
 ## For Anouar and SJ
 
-Every weekday morning a pull request called **Daily posts (date)** opens with the day's news briefing and up to three draft posts.
+Every weekday morning a pull request called **Daily posts (date)** opens with the day's news briefing and up to three draft posts. You review them on the **Sales LinkedIn Library board**, not on GitHub.
 
-1. **Anouar** gets a GitHub email asking for a review. Open the pull request, read the files under *Files changed*, then click **Review changes** and choose **Approve** or **Request changes**. To query a single line, hover over it and click the blue **+** to comment.
-2. Once Anouar approves, **SJ** is asked for a review automatically and does the same.
-3. When both have approved, the pull request is merged and the posts appear on the board as Approved. The approval dates are recorded in `approvals.json`.
+1. Open the board and go to **Posts**. A navy bar shows you are reviewing as Anouar or SJ and how many posts are waiting for you. Filter by **Awaiting approval**.
+2. **Anouar** reviews first: click **Approve**, or **Request changes** and write what needs to change.
+3. Once Anouar has approved a post, **SJ** can approve it too.
+4. When every post in the pull request has both approvals, the approval check merges it and the posts show as Approved. The approval times are recorded in `approvals.json`.
 
-If either of you requests changes, Fofee edits the post on the same pull request and the approvals start again from Anouar.
+An approval counts only for the exact text you approved. If Fofee edits a post after a change request, it goes back to Anouar. The board owner chooses who reviews as Anouar and SJ in the **Reviewers on this board** panel. You need contributor access to the board (not view only) for your clicks to save.
 
 ## How the repo is organised
 

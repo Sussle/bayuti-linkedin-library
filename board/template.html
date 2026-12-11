@@ -140,6 +140,18 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;font-weight:600;cursor:pointer}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.kv .btn{grid-column:1;grid-row:auto}}
 .foot{margin-top:32px;font-size:14px;color:var(--soft)}
+.btn.ok{background:var(--green);color:#fff}.btn.ok[aria-pressed=true]{background:var(--navy)}
+.rv{margin:0 16px 14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.rvs{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.rvl b{margin-right:4px}
+.rvn{margin-top:4px;padding:6px 8px;border-radius:6px;background:var(--redbg);color:var(--red);white-space:pre-wrap;max-width:60ch}
+.rva{display:flex;flex-wrap:wrap;gap:8px}.rvw{font-size:14px;color:var(--soft)}
+#rvsetup:empty{display:none}#rvsetup{margin-bottom:14px;display:grid;gap:10px}
+.rvme{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px}
+.rvrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+#rvpick input,dialog textarea{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+#rvpick .hits{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(520px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:rgba(0,10,60,.45)}dialog h3{margin:0 0 10px;font-size:20px}dialog label{display:block;margin-bottom:6px;font-weight:600}
 </style>
 <main>
 <section class="view" id="v-today">
@@ -155,6 +167,7 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
  <div class="lib">
   <aside><div class="tree" id="tree" role="group" aria-label="Folders"></div></aside>
   <div>
+   <div id="rvsetup"><div id="rvinfo"></div><div id="rvpick"></div></div>
    <div class="tools">
     <input id="q" type="search" placeholder="Search posts, e.g. Amana, estate agents, city" aria-label="Search posts">
     <select id="owner" aria-label="Posted by"><option value="">Everyone's posts</option><option>Alex</option><option>Investor team</option><option>Anyone</option></select>
@@ -191,11 +204,12 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
  <p class="lead">A LinkedIn post from a Bayuti employee that mentions a Bayuti product is a financial promotion. These rules apply to posts, comments and DMs.</p>
  <div class="card"><ul class="clean" id="rulelist"></ul></div>
  <h3>Approval order</h3>
- <ol class="steps"><li>New posts arrive as a GitHub pull request each morning, or from Fofee.</li><li>Anouar approves.</li><li>SJ approves.</li><li>The pull request is merged, the approval dates are recorded, and the post shows as Approved here.</li></ol>
+ <ol class="steps"><li>New posts arrive as a GitHub pull request each morning, or from Fofee.</li><li>Anouar approves each post on this board.</li><li>SJ approves on this board, after Anouar.</li><li>The pull request is merged, the approval dates are recorded, and the post shows as Approved here.</li></ol>
 </div></section>
 <p class="foot" id="built"></p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="chg"><form id="chgf"><h3>Request changes to <span id="chgid"></span></h3><label for="chgt">What needs to change?</label><textarea id="chgt" rows="5" required></textarea><div class="pf" style="padding:12px 0 0"><button class="btn copy" type="submit">Send request</button><button class="btn ghost" type="button" id="chgx">Cancel</button></div></form></dialog>
 
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -210,6 +224,15 @@ const fmt=d=>{if(!d)return'';const x=new Date(/^\d{4}-\d{2}-\d{2}$/.test(d)?d+'T
 const ICON='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" opacity=".85"/></svg>';
 const LI='https://www.linkedin.com/feed/?shareActive=true';
 const all=D.posts;
+/* live approvals: saved per reviewer in the artifact db, keyed by post id and the post's text fingerprint (h) */
+const RV={on:false,db:null,user:null,me:null,owner:false,role:null,cfg:{},by:{},names:{}};
+const when=iso=>{const x=new Date(iso);return isNaN(x)?'':x.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+function lv(p){
+ const cur=x=>x&&x.h===p.h?x:null;
+ const a=cur((RV.by[RV.cfg.anouar]||{})[p.id]),s=cur((RV.by[RV.cfg.sj]||{})[p.id]);
+ const stage=(a&&a.d==='changes')||(s&&s.d==='changes')?'changes':a&&a.d==='approve'&&s&&s.d==='approve'&&s.at>=a.at?'done':a&&a.d==='approve'?'sj':'anouar';
+ return {a,s,stage};
+}
 const catName=id=>(D.cats.find(c=>c.id===id)||{name:id}).name;
 let cat='all',q='',owner='',stat='',newsDate=(D.news[0]||{}).date;
 let posted={};
@@ -223,14 +246,28 @@ $('built').textContent='Board updated '+new Date(D.built).toLocaleString('en-GB'
 
 function statusTag(p){
  if(p.status==='approved'){const a=p.approval||{};return `<span class="tag ok">Approved${a.sj?' '+esc(fmt(a.sj)):''}</span>`}
- const link=safe(p.pr);const lab=p.stage==='changes'?'Changes requested':p.stage==='sj'?'Waiting for SJ':'Waiting for Anouar';
- const cls=p.stage==='changes'?'chg':'wait';
+ const st=RV.on&&RV.cfg.anouar?lv(p).stage:p.stage;
+ if(st==='done')return '<span class="tag ok">Approved by Anouar and SJ, going live at the next check</span>';
+ const link=safe(p.pr);const lab=st==='changes'?'Changes requested':st==='sj'?'Waiting for SJ':'Waiting for Anouar';
+ const cls=st==='changes'?'chg':'wait';
  return link?`<a class="tag ${cls}" href="${esc(link)}" target="_blank" rel="noopener">${lab}</a>`:`<span class="tag ${cls}">${lab}</span>`;
+}
+function rvbar(p){
+ if(p.status==='approved'||!RV.on||!RV.cfg.anouar||!p.h)return '';
+ const L=lv(p);
+ const who=(k,x)=>`<div class="rvl"><b>${k}:</b>${x?(x.d==='approve'?'Approved ':'Changes requested ')+esc(when(x.at)):'No decision yet'}${x&&x.note?`<div class="rvn">${esc(x.note)}</div>`:''}</div>`;
+ const mine=RV.role==='anouar'?L.a:RV.role==='sj'?L.s:null;
+ let act='';
+ if(RV.role==='anouar'||(RV.role==='sj'&&L.a&&L.a.d==='approve')){
+  const on=mine&&mine.d==='approve';
+  act=`<button class="btn ok" data-rv="approve" data-id="${esc(p.id)}" aria-pressed="${on}">${on?'Approved':'Approve'}</button><button class="btn ghost" data-rv="changes" data-id="${esc(p.id)}">Request changes</button>`;
+ }else if(RV.role==='sj')act='<span class="rvw">You can approve once Anouar has approved this version.</span>';
+ return `<div class="rv"><div class="rvs">${who('Anouar',L.a)}${who('SJ',L.s)}</div>${act?`<div class="rva">${act}</div>`:''}</div>`;
 }
 function card(p){
  const ok=p.status==='approved';const me=posted[p.id];
  const src=safe(p.news_url);
- return `<article class="post${ok?'':' pend'}"><div class="ph"><div class="fname"><code>${esc(p.id)}</code>${esc(p.title)}</div><div class="tags">${statusTag(p)}${p.warn?'<span class="tag risk">Risk warning included</span>':''}${me?`<span class="tag me">You posted ${esc(fmt(me))}</span>`:''}<span class="tag">${esc(p.owner==='Anyone'?'Anyone on the team':p.owner)}</span><span class="tag">${esc(catName(p.cat))}</span></div></div><div class="use"><b>When to use:</b> ${esc(p.use)}${src?` <b>Source:</b> <a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.news_outlet||'news story')}</a>`:''}</div><div class="body">${hl(p.text)}</div><div class="pf">${ok?`<button class="btn copy" data-copy="${esc(p.id)}">Copy post</button>`:`<button class="btn ghost" data-copy="${esc(p.id)}">Copy draft</button>`}<a class="btn ghost" href="${LI}" target="_blank" rel="noopener">Open LinkedIn</a>${ok?`<button class="btn ghost" data-posted="${esc(p.id)}">${me?'Undo posted':'Mark as posted'}</button>`:''}<span class="chars">${p.text.length.toLocaleString()} of 3,000 characters</span></div></article>`;
+ return `<article class="post${ok?'':' pend'}"><div class="ph"><div class="fname"><code>${esc(p.id)}</code>${esc(p.title)}</div><div class="tags">${statusTag(p)}${p.warn?'<span class="tag risk">Risk warning included</span>':''}${me?`<span class="tag me">You posted ${esc(fmt(me))}</span>`:''}<span class="tag">${esc(p.owner==='Anyone'?'Anyone on the team':p.owner)}</span><span class="tag">${esc(catName(p.cat))}</span></div></div><div class="use"><b>When to use:</b> ${esc(p.use)}${src?` <b>Source:</b> <a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.news_outlet||'news story')}</a>`:''}</div><div class="body">${hl(p.text)}</div>${rvbar(p)}<div class="pf">${ok?`<button class="btn copy" data-copy="${esc(p.id)}">Copy post</button>`:`<button class="btn ghost" data-copy="${esc(p.id)}">Copy draft</button>`}<a class="btn ghost" href="${LI}" target="_blank" rel="noopener">Open LinkedIn</a>${ok?`<button class="btn ghost" data-posted="${esc(p.id)}">${me?'Undo posted':'Mark as posted'}</button>`:''}<span class="chars">${p.text.length.toLocaleString()} of 3,000 characters</span></div></article>`;
 }
 const match=p=>(!owner||p.owner===owner||p.owner==='Anyone')&&(!stat||(stat==='unposted'?p.status==='approved'&&!posted[p.id]:p.status===stat));
 function tree(){
@@ -262,6 +299,8 @@ let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on'
 function onPostClick(e){
  const c=e.target.closest('[data-copy]');
  if(c){const p=all.find(x=>x.id===c.dataset.copy);copy(p.text,c,c.textContent,p.status!=='approved');return}
+ const r=e.target.closest('[data-rv]');
+ if(r){const id=r.dataset.id;if(r.dataset.rv==='approve')decide(id,'approve','');else{chgId=id;$('chgid').textContent=id;$('chgt').value='';$('chg').showModal()}return}
  const m=e.target.closest('[data-posted]');
  if(m){const id=m.dataset.posted;if(posted[id])delete posted[id];else{const d=new Date();posted[id]=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}savePosted();tree();list();today();toast(posted[id]?'Marked as posted. Nice work.':'Unmarked.')}
 }
@@ -278,7 +317,7 @@ const W=[{d:'Tuesday',o:'Must post',p:'Home Financing, or Investor Engagement fo
 $('week').innerHTML=W.map(w=>`<div class="day"><div class="o">${w.o}</div><div class="d">${w.d}</div><span class="pill">${esc(w.p)}</span></div>`).join('');
 const R=[['Week 1','Home Financing','Industry Insights','Personal Branding'],['Week 2','Investor Engagement or Home Financing','Trust and Compliance','Partnership Development'],['Week 3','Home Financing','Industry Insights','Personal Branding'],['Week 4','Investor Engagement or Home Financing','Trust and Compliance','Partnership Development']];
 $('rot').innerHTML='<thead><tr><th>Week</th><th>Tuesday</th><th>Wednesday (optional)</th><th>Thursday</th></tr></thead><tbody>'+R.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody>';
-const ST=['Every weekday morning, a news scan writes the briefing in the Today tab and drafts up to three posts.','The drafts go to Anouar, then SJ, as a GitHub pull request. They show here as Awaiting approval until both have signed off.','Every Monday, pick your posts for the week from the rotation above, or use a fresh one from Today.','Click Copy post, paste into LinkedIn and fill the highlighted fields. Change nothing else: the risk warning and the entity line stay word for word.','Click Mark as posted so you can see what you have already used. Filter by Not posted by me yet.','Want to change more than the highlighted fields, or have an idea for a post? Send it to Fofee by Wednesday for the following week.','Reply to every comment within 24 hours using the reply bank. Move anything about someone\'s own money to a DM or a call.','Log every lead from LinkedIn in HubSpot with LinkedIn as the source. Last Friday of the month: a 30 minute review with Fofee.'];
+const ST=['Every weekday morning, a news scan writes the briefing in the Today tab and drafts up to three posts.','The drafts go to Anouar, then SJ, who approve each post on this board. They show here as Awaiting approval until both have signed off.','Every Monday, pick your posts for the week from the rotation above, or use a fresh one from Today.','Click Copy post, paste into LinkedIn and fill the highlighted fields. Change nothing else: the risk warning and the entity line stay word for word.','Click Mark as posted so you can see what you have already used. Filter by Not posted by me yet.','Want to change more than the highlighted fields, or have an idea for a post? Send it to Fofee by Wednesday for the following week.','Reply to every comment within 24 hours using the reply bank. Move anything about someone\'s own money to a DM or a call.','Log every lead from LinkedIn in HubSpot with LinkedIn as the source. Last Friday of the month: a 30 minute review with Fofee.'];
 $('steps').innerHTML=ST.map(s=>`<li>${esc(s)}</li>`).join('');
 
 $('replylist').innerHTML=D.replies.map((r,i)=>`<div class="reply"><div class="s">${esc(r.s)}</div><div class="t">${hl(r.t)}</div>${r.n?`<div class="n">${esc(r.n)}</div>`:''}<button class="btn copy" data-r="${i}">Copy reply</button></div>`).join('');
@@ -329,6 +368,50 @@ function route(){
  tree();list();today();
 }
 addEventListener('hashchange',route);route();
+
+/* approvals on the board */
+let chgId=null,queue=Promise.resolve();
+function rerender(){tree();list();today();setup()}
+function decide(id,d,note){
+ const p=all.find(x=>x.id===id);if(!p||!RV.db||!RV.role||!RV.me)return;
+ queue=queue.then(async()=>{
+  const ref=RV.db.doc('reviews/'+RV.me);
+  const snap=await ref.get();
+  if(snap.metadata&&snap.metadata.fromCache){toast('Could not reach the server. Nothing was saved, try again.');return}
+  const cur=snap.exists?snap.data():{};const posts=Object.assign({},cur.posts||{});
+  posts[id]={d,h:p.h,at:new Date().toISOString(),note:note||'',role:RV.role};
+  await ref.set({uid:RV.me,posts});
+  toast(d==='approve'?'Approved '+id+'. Saved under your name.':'Changes requested on '+id+'.');
+ }).catch(()=>toast('Not saved. Your access to this board may be view only: ask Fofee for contributor access.'));
+}
+$('chgf').addEventListener('submit',e=>{e.preventDefault();const t=$('chgt').value.trim();if(!t)return;$('chg').close();if(chgId)decide(chgId,'changes',t)});
+$('chgx').addEventListener('click',()=>$('chg').close());
+function setup(){
+ const el=$('rvinfo');if(!RV.on){el.innerHTML='';return}
+ const nm=id=>id?esc(RV.names[id]||'Someone'):'Not chosen yet';
+ let h='';
+ if(RV.role){const n=all.filter(p=>p.status!=='approved'&&p.h&&(RV.role==='anouar'?!lv(p).a:lv(p).a&&lv(p).a.d==='approve'&&!lv(p).s)).length;h+=`<div class="rvme">You are reviewing as <b>${RV.role==='anouar'?'Anouar':'SJ'}</b>. ${n} post${n===1?'':'s'} waiting for you. Pick <b>Awaiting approval</b> in the status filter to see them.</div>`}
+ if(RV.owner)h+=`<div class="card"><b>Reviewers on this board</b><div class="rvrow">Anouar: <b>${nm(RV.cfg.anouar)}</b><button class="btn ghost" data-pickrole="anouar">Choose</button></div><div class="rvrow">SJ: <b>${nm(RV.cfg.sj)}</b><button class="btn ghost" data-pickrole="sj">Choose</button></div></div>`;
+ el.innerHTML=h;
+}
+let pickRole=null;
+$('rvinfo').addEventListener('click',e=>{const b=e.target.closest('[data-pickrole]');if(!b)return;pickRole=b.dataset.pickrole;
+ $('rvpick').innerHTML=`<div class="card"><label for="rvq"><b>Choose ${pickRole==='anouar'?'Anouar':'SJ'}</b></label><input id="rvq" type="search" placeholder="Type a name" autocomplete="off"><div class="hits" id="rvhits"></div></div>`;
+ const inp=$('rvq');inp.focus();const go=async()=>{const hits=await RV.user.search(inp.value);$('rvhits').innerHTML=(hits||[]).slice(0,8).map(x=>`<button class="btn ghost" data-pick="${esc(x.id)}">${esc(x.name||'Someone')}</button>`).join('')||'<span class="rvw">No one found.</span>'};
+ inp.addEventListener('input',go);go();});
+$('rvpick').addEventListener('click',async e=>{const b=e.target.closest('[data-pick]');if(!b||!pickRole)return;
+ try{await RV.db.doc('config/reviewers').set(Object.assign({},RV.cfg,{[pickRole]:b.dataset.pick}));$('rvpick').innerHTML='';toast('Reviewer saved.')}catch(x){toast('Not saved. Only the board owner can choose reviewers.')}});
+async function names(){const ids=[RV.cfg.anouar,RV.cfg.sj].filter(Boolean);if(!ids.length||!RV.user)return;try{const ps=await RV.user.profiles(ids);for(const i of ids)RV.names[i]=(ps[i]&&ps[i].name)||'';setup()}catch(e){}}
+(async()=>{
+ try{
+  if(!window.claude||!window.claude.use)return;
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!db||!user)return;
+  RV.db=db;RV.user=user;RV.me=await user.id();RV.owner=(await user.isOwner())??false;RV.on=true;
+  db.doc('config/reviewers').onSnapshot(s=>{RV.cfg=s.exists?s.data():{};RV.role=RV.me&&RV.me===RV.cfg.anouar?'anouar':RV.me&&RV.me===RV.cfg.sj?'sj':null;names();rerender()},()=>{});
+  db.collection('reviews').onSnapshot(qs=>{const by={};for(const d of qs.docs){const v=d.data()||{};by[d.id||v.uid]=v.posts||{}}RV.by=by;rerender()},()=>{});
+ }catch(e){}
+})();
 }
 </script>
 </body>

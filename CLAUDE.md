@@ -29,18 +29,23 @@ This repo is run by two scheduled routines. Read `COMPLIANCE.md` before writing 
    - Written for a sales person's own voice, first person, under 1,300 characters, ending with a soft invitation to talk.
    - Follow every rule in `COMPLIANCE.md`. Name the source and month next to every number.
    - If a regulatory story suits SJ, add one idea for her in `sj/ideas/YYYY-MM-DD.md` (plain text, her voice, pillars in `sj/plan.json`). SJ ideas skip SJ's own approval but still go to Anouar if they mention Bayuti.
-4. Create branch `daily/YYYY-MM-DD`, commit, push, and open a pull request titled `Daily posts YYYY-MM-DD: <two or three themes>` with label `daily-posts` (create the label if missing). In the body: a three line summary of the briefing, the list of posts with IDs and titles, and the PR template checklist ticked only for checks you actually did. Request review from **Anouar only**.
+4. Create branch `daily/YYYY-MM-DD`, commit, push, and open a pull request titled `Daily posts YYYY-MM-DD: <two or three themes>` with label `daily-posts` (create the label if missing). In the body: a three line summary of the briefing, the list of posts with IDs and titles, and the PR template checklist ticked only for checks you actually did. Do not request GitHub reviews: Anouar and SJ approve each post on the board (see Routine 2).
 5. Run Routine 3 to refresh the board.
 
 ## Routine 2: approval check (several times a day)
 
+Approvals are given on the board, per post, and saved in the board artifact's database (slug `board_slug`). Read them with the artifact db tools (`db_get` / `db_list`):
+- `config/reviewers`: `{"anouar": "<user id>", "sj": "<user id>"}`, set by the board owner.
+- `reviews/<user id>`: `{"uid": ..., "posts": {"<post id>": {"d": "approve" | "changes", "h": "<fingerprint>", "at": "<ISO time>", "note": "...", "role": ...}}}`. Only that user can write their own document.
+A post's fingerprint is the first 16 hex characters of the SHA-256 of its text (the body after the front matter, trailing newlines removed), exactly as `scripts/build_board.py` computes `h`. A decision counts only if its `h` matches the post's text at the PR head commit. Never write to `reviews/`.
+
 For every open pull request with label `daily-posts` or `posts`:
 
-1. Read the reviews. Count only each reviewer's latest review, and only approvals whose `commit_id` matches the PR head commit.
-2. Anouar has approved and SJ has no review on the head commit and is not yet requested: request a review from SJ and comment "Anouar approved. Over to SJ."
-3. Anyone requested changes on the head commit: do nothing (Fofee edits). If new commits arrive after a change request, request Anouar again.
-4. Both Anouar and SJ have approved the head commit, Anouar first: squash merge the PR and delete the branch. Then on `main`, update `approvals.json` with an entry per post ID in the PR: `{"pr": <number>, "anouar": "<approved at>", "sj": "<approved at>", "merged": "<merged at>"}`. Commit "Record approvals for PR #<number>" and push.
-5. If anything changed, run Routine 3.
+1. List the post files the PR adds or changes under `posts/` and compute each fingerprint from the PR head.
+2. If `config/reviewers` is missing either reviewer, do nothing for any PR and report that the board owner must choose the reviewers on the board.
+3. Any post with a matching "changes" decision from Anouar or SJ: do not merge. Comment once on the PR with the post ID, who asked and their note (skip if that note is already in a comment). Fofee edits the post; the new text has a new fingerprint, so approvals start again from Anouar.
+4. Every post in the PR has a matching "approve" from Anouar and a matching "approve" from SJ whose `at` is later than Anouar's: squash merge the PR and delete the branch. Then on `main`, update `approvals.json` with an entry per post ID: `{"pr": <number>, "anouar": "<Anouar's at>", "sj": "<SJ's at>", "merged": "<merged at>", "fingerprint": "<h>", "via": "board"}`. Commit "Record approvals for PR #<number>" and push.
+5. Otherwise do nothing. If anything changed, run Routine 3.
 
 ## Routine 3: refresh the board
 
@@ -51,6 +56,6 @@ For every open pull request with label `daily-posts` or `posts`:
 
 ## Never
 
-- Never merge without both approvals on the head commit.
+- Never merge unless every post in the PR has Anouar's then SJ's board approval for its current text.
 - Never edit a post that is already approved on `main` without a new pull request.
 - Never post to LinkedIn or email anyone.
