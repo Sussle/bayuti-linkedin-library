@@ -1,6 +1,6 @@
 # Instructions for Claude: Bayuti LinkedIn Library
 
-This repo is run by two scheduled routines. Read `COMPLIANCE.md` before writing anything. Usernames and the board's artifact slug are in `.github/reviewers.json`. Today's date is in Europe/London time. Use the `gh` CLI for GitHub.
+This repo is run by two scheduled routines. Read `COMPLIANCE.md` before writing anything. Usernames and the board's artifact slug are in `.github/reviewers.json`. Today's date is in Europe/London time. Use the `gh` CLI for GitHub, but only `gh api` with REST endpoints (GraphQL commands such as `gh pr list` and `gh pr create` are blocked in these sessions). Open PRs with `gh api repos/OWNER/REPO/pulls -f title=... -f head=... -f base=main -F body=@file`.
 
 ## Routine 1: morning news scan (weekdays)
 

@@ -46,6 +46,7 @@ def to_board(meta, status, **extra):
     }
 
 
+PR_EXTRA = {}
 approvals = json.load(open('approvals.json')) if os.path.exists('approvals.json') else {}
 posts = []
 for path in sorted(glob.glob('posts/*/*.md')):
@@ -55,12 +56,23 @@ for path in sorted(glob.glob('posts/*/*.md')):
 known = {p['id'] for p in posts}
 
 # Pending posts from open pull requests
-prs = sh('gh', 'pr', 'list', '--state', 'open', '--json', 'number,url,title,reviews,reviewRequests,headRefOid', '--limit', '50')
-for pr in json.loads(prs) if prs else []:
+REPO = CFG.get('repo', 'FofeeAlly/bayuti-linkedin-library')
+raw_prs = sh('gh', 'api', f'repos/{REPO}/pulls?state=open&per_page=50')
+prs = []
+for pr in json.loads(raw_prs) if raw_prs else []:
+    revs = sh('gh', 'api', f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100")
+    prs.append({'number': pr['number'], 'url': pr['html_url'], 'headRefOid': pr['head']['sha'],
+                'reviews': [{'author': {'login': r['user']['login']}, 'state': r['state'],
+                             'commit': {'oid': r.get('commit_id')}} for r in (json.loads(revs) if revs else [])]})
+for pr in prs:
     n = pr['number']
     if sh('git', 'fetch', '-q', 'origin', f'pull/{n}/head:refs/remotes/pr/{n}') is None:
         continue
     files = sh('git', 'diff', '--name-only', '--diff-filter=AM', f'main...refs/remotes/pr/{n}', '--', 'posts/') or ''
+    for extra in (sh('git', 'diff', '--name-only', '--diff-filter=AM', f'main...refs/remotes/pr/{n}', '--', 'news/', 'sj/', 'brand/', 'replies/') or '').split():
+        content = sh('git', 'show', f'refs/remotes/pr/{n}:{extra}')
+        if content is not None:
+            PR_EXTRA[extra] = content
     head = pr.get('headRefOid')
     latest = {}
     for r in pr.get('reviews', []):
@@ -80,8 +92,10 @@ for pr in json.loads(prs) if prs else []:
 
 # News briefings, newest first, last 7
 news = []
-for path in sorted(glob.glob('news/*.md'), reverse=True)[:7]:
-    raw = open(path).read()
+NEWS = {p: open(p).read() for p in glob.glob('news/*.md')}
+NEWS.update({p: c for p, c in PR_EXTRA.items() if p.startswith('news/') and p.endswith('.md') and not p.endswith('README.md')})
+for path in sorted(NEWS, reverse=True)[:7]:
+    raw = NEWS[path]
     date = os.path.basename(path)[:10]
     items = []
     for block in re.split(r'^## ', raw, flags=re.M)[1:]:
@@ -95,17 +109,19 @@ for path in sorted(glob.glob('news/*.md'), reverse=True)[:7]:
     news.append({'date': date, 'items': items})
 
 ideas = []
-for path in sorted(glob.glob('sj/ideas/*.md'), reverse=True)[:5]:
-    ideas.append({'date': os.path.basename(path)[:10], 'text': open(path).read().strip()})
+IDEAS = {p: open(p).read() for p in glob.glob('sj/ideas/*.md')}
+IDEAS.update({p: c for p, c in PR_EXTRA.items() if p.startswith('sj/ideas/')})
+for path in sorted(IDEAS, reverse=True)[:5]:
+    ideas.append({'date': os.path.basename(path)[:10], 'text': IDEAS[path].strip()})
 
 data = {
     'cats': json.load(open('posts/pillars.json'))['cats'],
     'posts': posts,
-    'replies': json.load(open('replies/reply-bank.json')),
+    'replies': json.loads(PR_EXTRA.get('replies/reply-bank.json') or open('replies/reply-bank.json').read()),
     'news': news,
-    'sj': json.load(open('sj/plan.json')),
+    'sj': json.loads(PR_EXTRA.get('sj/plan.json') or open('sj/plan.json').read()),
     'sj_ideas': ideas,
-    'brand': json.load(open('brand/brand.json')) if os.path.exists('brand/brand.json') else None,
+    'brand': json.load(open('brand/brand.json')) if os.path.exists('brand/brand.json') else (json.loads(PR_EXTRA['brand/brand.json']) if 'brand/brand.json' in PR_EXTRA else None),
     'built': datetime.now(timezone.utc).isoformat(timespec='minutes'),
 }
 if os.environ.get('BOARD_PENDING'):
