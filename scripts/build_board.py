@@ -105,6 +105,7 @@ data = {
     'news': news,
     'sj': json.load(open('sj/plan.json')),
     'sj_ideas': ideas,
+    'brand': json.load(open('brand/brand.json')) if os.path.exists('brand/brand.json') else None,
     'built': datetime.now(timezone.utc).isoformat(timespec='minutes'),
 }
 if os.environ.get('BOARD_PENDING'):
