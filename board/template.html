@@ -48,7 +48,7 @@ nav.tabs .dot{display:inline-block;margin-left:6px;background:var(--green);color
   <div class="stats" id="stats"></div>
  </div>
  <nav class="tabs" id="tabs">
-  <a href="#today">Today<span class="dot" id="todaydot" hidden></span></a><a href="#library">Posts</a><a href="#schedule">Schedule and process</a><a href="#replies">Reply bank</a><a href="#sj-plan">SJ's LinkedIn plan</a><a href="#rules">Compliance rules</a>
+  <a href="#today">Today<span class="dot" id="todaydot" hidden></span></a><a href="#library">Posts</a><a href="#brand">Brand library</a><a href="#schedule">Schedule and process</a><a href="#replies">Reply bank</a><a href="#sj-plan">SJ's LinkedIn plan</a><a href="#rules">Compliance rules</a>
  </nav>
 </header>
 
@@ -125,6 +125,20 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;transition:transform .25s;z-index:9;max-width:calc(100vw - 32px)}
 .toast.on{transform:translateX(-50%) translateY(0)}
+.core{background:var(--navy);color:#fff;border-radius:14px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.core b{font-size:clamp(26px,4vw,40px);line-height:1.05}
+.core .btn{background:var(--green);color:#fff}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.kv .k{font-weight:700}.kv .v{grid-column:1;white-space:pre-wrap}.kv .btn{grid-column:2;grid-row:1/span 2;min-height:40px;padding:8px 14px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
+.prod h4{margin:0 0 4px;font-size:20px}.prod .for{font-size:14px;font-weight:700;color:var(--gtxt)}
+.prod .hook{font-size:18px;font-weight:700;margin:10px 0;border-left:4px solid var(--green);padding-left:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.cols h5{margin:0 0 4px;font-size:14px}.cols ul{margin:0;padding-left:18px;font-size:15px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}.sw div{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;font-weight:600;cursor:pointer}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.kv .btn{grid-column:1;grid-row:auto}}
 .foot{margin-top:32px;font-size:14px;color:var(--soft)}
 </style>
 <main>
@@ -151,6 +165,8 @@ ul.clean{margin:0;padding-left:20px}ul.clean li{margin:6px 0}
   </div>
  </div>
 </section>
+
+<section class="view" id="v-brand"><div class="wrap" style="max-width:1040px" id="brandwrap"></div></section>
 
 <section class="view" id="v-schedule"><div class="wrap">
  <h2>Post 2 to 3 times a week, same days every week</h2>
@@ -285,7 +301,25 @@ ${ideas?`<h3>Fresh ideas from the morning scan</h3>${ideas}`:''}
 <h3>Ready to edit posts for SJ</h3><p class="lead">Drafts in her voice. SJ edits each one until it sounds like her.</p>${S.posts.map(sjCard).join('')}`;
 $('sjwrap').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;copy(S.posts[+b.dataset.s].text,b,'Copy post')});
 
-const VIEWS=['today','library','schedule','replies','sj-plan','rules'];
+
+/* brand library */
+const B=D.brand;
+if(B){
+ const kv=(k,v,i,warn)=>`<div class="kv"><div class="k">${esc(k)}${warn?' <span class="tag risk">Risk warning included</span>':''}</div><div class="v">${hl(v)}</div><button class="btn copy" data-b="${i}">Copy</button></div>`;
+ const bank=[];const reg=v=>{bank.push(v);return bank.length-1};
+ const ci=reg(B.core);
+ $('brandwrap').innerHTML=`<h2>Brand library</h2><p class="lead">Everything you need to talk about Bayuti consistently: our story, ready to paste descriptions, every product in one place, approved facts and the words we use.</p>
+<div class="core"><b>${esc(B.core)}</b><button class="btn" data-b="${ci}">Copy</button></div>
+<h3>Our story</h3>${B.story.map(s=>kv(s.k,s.v,reg(s.v))).join('')}
+<h3>Ready to paste descriptions</h3>${B.boiler.map(s=>kv(s.k,s.v,reg(s.v),s.warn)).join('')}
+<h3>Our products</h3>${B.products.map(p=>`<div class="prod"><div class="for">${esc(p.for)}</div><h4>${esc(p.n)}</h4><div>${esc(p.line)}</div><div class="hook">${esc(p.hook)}</div><div class="tags">${p.warn?'<span class="tag risk">Investment: risk warning required</span>':''}<span class="tag">${esc(p.link)}</span></div><div class="cols"><div><h5>Say</h5><ul>${p.say.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h5>Never say</h5><ul>${p.never.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="pf" style="padding:12px 0 0"><button class="btn ghost" data-b="${reg(p.line)}">Copy description</button><button class="btn ghost" data-b="${reg(p.hook)}">Copy hook</button></div></div>`).join('')}
+<h3>Approved facts</h3>${B.facts.map(f=>kv(f.k,f.v,reg(f.v))).join('')}
+<h3>Words we use, words we avoid</h3><div class="cols"><div class="card"><h5>Use</h5><ul>${B.words.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card"><h5>Avoid</h5><ul>${B.words.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+<h3>Hashtags</h3><p class="lead">Click one to copy it, or copy the set. Use three to five per post.</p><div class="chips">${B.hashtags.map(h=>`<button data-b="${reg(h)}">${esc(h)}</button>`).join('')}<button data-b="${reg(B.hashtags.slice(0,5).join(' '))}">Copy top five</button></div>
+<h3>Colours and images</h3><div class="sw">${B.colours.map(c=>`<div><i style="background:${/^#[0-9A-Fa-f]{6}$/.test(c.h)?c.h:'transparent'}"></i><b>${esc(c.n)}</b> ${esc(c.h)}</div>`).join('')}</div><p class="card" style="margin-top:12px">${esc(B.images)}</p>`;
+ $('brandwrap').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;copy(bank[+b.dataset.b],b,b.textContent)});
+}
+const VIEWS=['today','library','brand','schedule','replies','sj-plan','rules'];
 function route(){
  let h=location.hash.slice(1)||'today';
  if(D.cats.some(c=>c.id===h)){cat=h;h='library'}else if(h==='library'){cat='all'}
