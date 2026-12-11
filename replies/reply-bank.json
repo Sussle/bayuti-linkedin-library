@@ -36,5 +36,41 @@
   "s": "Anything you're unsure about",
   "t": "Great question, let me check with the team and come back to you.",
   "n": "Then ask Fofee or SJ."
+ },
+ {
+  "s": "\"How much do I need to start?\"",
+  "t": "For investing, Bayuti starts from £50, and it's a high-risk investment, so only use money you can afford to lose. For buying a home, it depends on your situation. Your Bayuti Score is a good first step. I'll message you."
+ },
+ {
+  "s": "\"Is this a mortgage?\"",
+  "t": "No. Nobody lends you money. You and investors own the home together, you pay rent on the part you don't own, and buy more over time. Happy to explain properly in a DM."
+ },
+ {
+  "s": "\"Which cities do you cover?\"",
+  "t": "We're focused on Manchester, Bradford, Birmingham and London right now. Where are you looking? I'll send you the details."
+ },
+ {
+  "s": "\"Can I withdraw my money anytime?\"",
+  "t": "It depends on the plan. Some have no lock in and use recommended notice, others have a fixed lock in with no early exit. Let me message you so I can explain the options and the risks."
+ },
+ {
+  "s": "Someone tags a friend",
+  "t": "Thanks for sharing this, [name]. [Friend's name], happy to answer any questions, just message me."
+ },
+ {
+  "s": "Positive comment or congratulations",
+  "t": "Thank you, [name], that means a lot. Appreciate you being part of the conversation."
+ },
+ {
+  "s": "Competitor comparison question",
+  "t": "Every provider works differently, so I'd always compare how each one is structured, regulated and certified. I can explain how Bayuti works and you can decide what fits. I'll DM you."
+ },
+ {
+  "s": "DM after someone downloads the app",
+  "t": "Hi [name], I saw you've downloaded the Bayuti app. If you'd like help reading your Bayuti Score or understanding your plan, I'm happy to jump on a quick call. No pressure."
+ },
+ {
+  "s": "Follow up after no reply",
+  "t": "Hi [name], just checking in on our conversation about [topic]. If now isn't the right time, no problem at all. I'm here whenever you're ready."
  }
 ]

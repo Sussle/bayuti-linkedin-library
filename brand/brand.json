@@ -1,0 +1,262 @@
+{
+ "core": "Own together. Owe no one.",
+ "story": [
+  {
+   "k": "Bayuti",
+   "v": "Bayuti is about debt, people and their money. The gap between those who own and those who owe keeps getting wider, and many people feel they can't do anything about it. We give them a way to own and invest without borrowing at interest."
+  },
+  {
+   "k": "CrowdtoLive®",
+   "v": "CrowdtoLive® turns home financing into a full, easy process to co own a home, with every step in the Bayuti app. A product you didn't know you wanted, and now it exists."
+  }
+ ],
+ "boiler": [
+  {
+   "k": "One line",
+   "v": "Bayuti helps people own homes and invest in property without interest. Own together. Owe no one.",
+   "warn": false
+  },
+  {
+   "k": "Short (about us)",
+   "v": "Bayuti is a Shariah compliant property platform. Through CrowdtoLive® by Bayuti, homebuyers own a share of their home from day one alongside investors and buy more over time, paying rent only on the part they don't own yet. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).",
+   "warn": false
+  },
+  {
+   "k": "Long (press and events, mentions investing)",
+   "v": "Don't invest unless you're prepared to lose all the money you invest. This is a high-risk investment and you are unlikely to be protected if something goes wrong. Take 2 mins to learn more: bayuti.com/risk-warning\n\nBayuti is a Shariah compliant property platform helping people own homes and invest in property without borrowing at interest. Homebuyers use the Bayuti Score to see how ready they are to buy, Bayuti Finder to see homes they can afford, and CrowdtoLive® by Bayuti to co own a home with investors and buy more over time. Investors can invest in Shariah compliant property from £50. The Bayuti app has been live since 2024, and the team is based at 77 Marsh Wall, Canary Wharf. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039).",
+   "warn": true
+  },
+  {
+   "k": "LinkedIn headline for sales people",
+   "v": "[Your title] at Bayuti | Helping people own a home without borrowing at interest | Own together. Owe no one.",
+   "warn": false
+  }
+ ],
+ "products": [
+  {
+   "n": "Bayuti Score",
+   "for": "Homebuyers",
+   "line": "Tells you how ready you are to buy in your city, based on your real home deposit, real income and real local prices.",
+   "hook": "Do you actually know how close you are to buying?",
+   "say": [
+    "A readiness score, not a credit decision",
+    "From \"I don't know\" to knowing where you stand, in minutes",
+    "If you're not ready, a month by month plan to get there"
+   ],
+   "never": [
+    "Approval, eligibility or a guaranteed purchase"
+   ],
+   "link": "bayuti.com/download",
+   "warn": false
+  },
+  {
+   "n": "Bayuti Finder",
+   "for": "Homebuyers who are ready",
+   "line": "Shows only homes you can actually afford, filtered against your affordability and Bayuti's criteria.",
+   "hook": "Every home you see here, you can actually afford.",
+   "say": [
+    "No wasted time, no false hope"
+   ],
+   "never": [
+    "That a listed home is guaranteed to be available or approved"
+   ],
+   "link": "bayuti.com/download",
+   "warn": false
+  },
+  {
+   "n": "CrowdtoLive® by Bayuti",
+   "for": "Homebuyers (Champions)",
+   "line": "Own a share of your home from day one alongside investors, pay rent (Ijara) only on the part you don't own, and buy more over time under Musharaka until the home is yours.",
+   "hook": "Own together. Owe no one.",
+   "say": [
+    "No interest",
+    "Ownership up, rent down",
+    "Shariah compliant and certified",
+    "Always write CrowdtoLive® with the ®"
+   ],
+   "never": [
+    "Cheaper, better or safer than a mortgage"
+   ],
+   "link": "crowdtolive.bayuti.com/[city]",
+   "warn": false
+  },
+  {
+   "n": "Amana by Bayuti",
+   "for": "People building a home deposit",
+   "line": "A home deposit builder: a monthly direct debit with an estimated ready to buy date. An indirect investment that pays dividends, not the direct purchase of a property.",
+   "hook": "Building a home deposit shouldn't take a decade.",
+   "say": [
+    "Home deposit, growing a home deposit",
+    "A plan and a date, not just hope",
+    "Recommended notice: 3 working days under £50,000, 30 calendar days at £50,000 or above",
+    "Must include: Amana by Bayuti is an indirect investment that pays dividends, not the direct purchase of a property",
+    "Entity line: Amana by Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Amana by Bayuti is not itself regulated."
+   ],
+   "never": [
+    "Saving, savings, saved",
+    "Pooled, pooling, fund",
+    "Guaranteed withdrawal times",
+    "Lifetime ISA comparisons"
+   ],
+   "link": "bayuti.com/download",
+   "warn": true
+  },
+  {
+   "n": "Wakala by Bayuti",
+   "for": "Investors",
+   "line": "Three Shariah compliant plans from £50 with monthly dividends: Flex (no lock in, 4% target a year), Plus (one year lock in, 5.5% target), Prime (five year lock in, 7% target).",
+   "hook": "How long can you leave your money?",
+   "say": [
+    "Targets, not guarantees. Capital at risk.",
+    "Flex: withdraw with recommended notice",
+    "Plus and Prime: no early exit during the lock in",
+    "Check rates and terms in the live app before every post"
+   ],
+   "never": [
+    "Fixed or guaranteed returns",
+    "Recommending a plan to someone"
+   ],
+   "link": "app.bayuti.com/property-detail/Wakala%20Plus",
+   "warn": true
+  },
+  {
+   "n": "Namyia by Bayuti",
+   "for": "Investors",
+   "line": "The CrowdtoLive® side for investors: co own homes with Champions who are buying their share over time.",
+   "hook": "We do more, you do too.",
+   "say": [
+    "Real homes, real families, no interest"
+   ],
+   "never": [
+    "Guaranteed income"
+   ],
+   "link": "bayuti.com/download",
+   "warn": true
+  },
+  {
+   "n": "Taddart by Bayuti",
+   "for": "Investors who want impact",
+   "line": "Social housing investing: properties let to managing companies who sublet to local councils and the Home Office.",
+   "hook": "Purpose and property, together.",
+   "say": [
+    "Helping meet real housing need"
+   ],
+   "never": [
+    "Guaranteed returns",
+    "That it is risk free because councils are involved"
+   ],
+   "link": "bayuti.com/download",
+   "warn": true
+  }
+ ],
+ "facts": [
+  {
+   "k": "Regulated firm",
+   "v": "Elite Capital and Management Services Limited (ECMS)"
+  },
+  {
+   "k": "FCA firm reference number",
+   "v": "822039"
+  },
+  {
+   "k": "Entity line",
+   "v": "Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039)."
+  },
+  {
+   "k": "Risk warning",
+   "v": "Don't invest unless you're prepared to lose all the money you invest. This is a high-risk investment and you are unlikely to be protected if something goes wrong. Take 2 mins to learn more: bayuti.com/risk-warning"
+  },
+  {
+   "k": "Shariah certification",
+   "v": "Islamic Finance Advisory, certificate 2578875-01"
+  },
+  {
+   "k": "Registered office",
+   "v": "809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ"
+  },
+  {
+   "k": "Office",
+   "v": "77 Marsh Wall, Canary Wharf, London (next to South Quay DLR)"
+  },
+  {
+   "k": "App",
+   "v": "Live since 2024. Download: bayuti.com/download"
+  },
+  {
+   "k": "Priority cities",
+   "v": "Manchester, Bradford, Birmingham, London"
+  },
+  {
+   "k": "Homebuyer word",
+   "v": "Champions"
+  }
+ ],
+ "words": {
+  "use": [
+   "Own together. Owe no one.",
+   "Home deposit",
+   "Target, not guarantee",
+   "Co own, share, staircase",
+   "Champions",
+   "Shariah compliant",
+   "Plain English"
+  ],
+  "avoid": [
+   "Guaranteed, safe, risk free",
+   "Savings, saving, saved (for Amana)",
+   "Fund, pooled, pooling",
+   "Best, cheaper, better than a mortgage",
+   "Just £50 (say from £50)",
+   "Dashes in copy",
+   "Raise a glass or any alcohol imagery"
+  ]
+ },
+ "hashtags": [
+  "#Bayuti",
+  "#CrowdtoLive",
+  "#OwnTogetherOweNoOne",
+  "#HalalHomeOwnership",
+  "#IslamicFinance",
+  "#ShariahCompliant",
+  "#FirstTimeBuyers",
+  "#UKHousing",
+  "#PropertyInvesting",
+  "#Proptech",
+  "#Fintech"
+ ],
+ "colours": [
+  {
+   "n": "Bayuti navy",
+   "h": "#000F96"
+  },
+  {
+   "n": "Bayuti green",
+   "h": "#00A569"
+  },
+  {
+   "n": "Light",
+   "h": "#F0F1FA"
+  },
+  {
+   "n": "Dark text",
+   "h": "#1A1A2E"
+  },
+  {
+   "n": "Amana Flex",
+   "h": "pink"
+  },
+  {
+   "n": "Wakala Flex",
+   "h": "neon green"
+  },
+  {
+   "n": "Wakala Plus",
+   "h": "yellow"
+  },
+  {
+   "n": "Wakala Prime",
+   "h": "neon purple"
+  }
+ ],
+ "images": "Use photos of real moments: people, homes, moving in or out, gardens and families. Never alcohol, piles of cash or stock images of money. Show the risk warning on any image that mentions investing."
+}
